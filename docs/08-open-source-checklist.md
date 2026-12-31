@@ -101,4 +101,5 @@
 - Wi-Fi 未启用/未测试。
 - 未发现 eSIM/eUICC 证据；只观测到 LTE 上的 SIM 抽象。
 - 不修改只读 system 镜像就没有持久启动钩子。
+- 真正的 boot-level 双启动未实现；当前只有 userdata 上的 chroot 第二用户态（见 [10-chroot-second-system.md](10-chroot-second-system.md)）。
 - 未进行分区写入、bootloader 解锁、AVB/efuse 实验。

@@ -12,6 +12,8 @@
 | `fb_probe.py` | 设备 Python 3.5+ | 只读旧式 framebuffer ioctl 探测 |
 | `gen_test_tone.py` | 主机 Python 3 | 生成低幅度 440 Hz WAV，用于扬声器检查 |
 
+第二系统（Alpine chroot）的进入、屏幕终端、恢复与离线包工具在 [`dual/`](dual/README.md)。
+
 ## 安全门助手
 
 ADB 安全门依赖设备上的 `miscdata`（偏移 `0x44`）。请用只读方式从**你自己的**设备获取该镜像，然后：

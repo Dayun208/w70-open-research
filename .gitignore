@@ -19,5 +19,9 @@ miscdata*
 userdata*
 partition_*.xml
 device_tree/
+alpine/
+apk-bundle/
+apkindex/
+*.apk
 
 __pycache__/

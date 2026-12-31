@@ -86,7 +86,8 @@ flowchart TB
 | [docs/07-scanner.md](docs/07-scanner.md) | OV7251/DCAM 私有扫描栈、为何 V4L2 读不到、逆向计划 |
 | [docs/08-open-source-checklist.md](docs/08-open-source-checklist.md) | 发布前的隐私、版权、固件、许可证与安全检查清单 |
 | [docs/09-evidence-map.md](docs/09-evidence-map.md) | 仅本地使用的证据索引（原始证据不随仓库发布） |
-| [tools/](tools/README.md) | 安全门推导、WebUSB 解锁助手、fd/端口/evdev/fb 探针与测试音生成器 |
+| [docs/10-chroot-second-system.md](docs/10-chroot-second-system.md) | 在 userdata 上运行的 Alpine armv7 chroot 第二系统：安装、切换、离线包与限制 |
+| [tools/](tools/README.md) | 安全门推导、WebUSB 解锁助手、fd/端口/evdev/fb 探针、测试音生成器与第二系统脚本 |
 
 ## 已确认与待解决
 
@@ -98,12 +99,14 @@ flowchart TB
 - 通过厂商安全门取得的 root ADB，以及从机主自己的 `miscdata` 推导安全门的主机工具。
 - 标准触摸、按键、framebuffer ioctl、ALSA 采集/播放、ofono/connman 与 LTE 数据状态。
 - 扫描头是 Z03 独占的私有 DCAM/OV7251 通路，不是 V4L2。
+- userdata 上的 Alpine 3.25.1 armv7 chroot 第二系统：可进入 shell/运行命令，可通过原厂 Weston 显示终端，可离线安装软件包；不修改启动链（见 [docs/10-chroot-second-system.md](docs/10-chroot-second-system.md)）。
 
 **仍待实验**
 
 - 从 `/dev/sprd_image` 取得原始扫描帧，以及小型客户端能否在不修改 Z03 的情况下复用厂商相机 API。下一步是对一次扫描做系统调用跟踪。
 - 自制 Wayland 启动器，以及触摸到控件的实际点击映射；目前只有四角和中心的采样。
 - 不碰只读 `system` 分区的持久开机自启钩子。目前没有找到，init 脚本都在 `system` 上。
+- 真正的 boot-level 双启动：内核没有 `kexec`、没有 initrd；U-Boot 存在解锁/校验逻辑，但本阶段未尝试解锁或写启动分区。当前只有 chroot 第二用户态，重启仍默认进入原厂系统。
 - Wi-Fi 启用与关联测试、受控的 3 秒人声录音，以及依据厂商文档核实 eSIM/eUICC。
 - 其他固件版本（`ZP021G`/W70 构建）与主板变体。
 
