@@ -1,0 +1,15 @@
+{
+  "name": "w70-adb-unlock",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "作业帮 W70（Unisoc SL8541e）厂商 adbd 安全门的主机端助手",
+  "scripts": {
+    "unlock": "node adb_unlock.mjs"
+  },
+  "dependencies": {
+    "@yume-chan/adb": "2.6.4",
+    "@yume-chan/adb-daemon-webusb": "2.3.2",
+    "usb": "3.3.1"
+  }
+}

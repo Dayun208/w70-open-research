@@ -1,0 +1,23 @@
+# 切勿提交设备镜像、转储、凭据、本地证据或依赖。
+node_modules/
+pulled/
+recon_*/
+host_tools/
+*.bin
+*.img
+*.raw
+*.wav
+*.tar
+*.zip
+*.pem
+*.key
+*.heic
+*.jpg
+*.png
+*.webp
+miscdata*
+userdata*
+partition_*.xml
+device_tree/
+
+__pycache__/
